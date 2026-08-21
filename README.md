@@ -147,6 +147,41 @@ Try it here: https://studyaibyesha.streamlit.app/
 
 ---
 
+## Security Research: Adversarial Robustness of the RAG Pipeline
+
+This repo also includes an independent research extension, in
+[`security-research/`](./security-research), that studies how StudyAI's own
+RAG pipeline holds up against **retrieval poisoning attacks** — a known
+attack class against RAG systems where an attacker-controlled document
+inserted into the knowledge base can hijack retrieval and cause the LLM to
+confidently state a false answer.
+
+**What it does:**
+- Implements three poisoning attack strategies of increasing sophistication
+  (including a two-part construction based on Zou et al.'s *PoisonedRAG*,
+  USENIX Security 2025).
+- Builds a detection/defense layer (perplexity-anomaly + similarity-outlier
+  filtering) that sits between retrieval and generation.
+- Runs a **closed-loop benchmark directly against this app's real FAISS +
+  MiniLM embeddings and real Groq LLM**, measuring not just whether a
+  poisoned document gets retrieved, but whether it actually corrupts the
+  **final answer shown to a student**.
+
+**Headline result:** with no defense, 63.3% of targeted questions received a
+poisoned final answer; with the defense layer in place, that dropped to
+29.2% (a 34.2 percentage-point reduction) — with a full ablation study
+explaining exactly where and why the defense's remaining weak points occur.
+
+This research also surfaced a real production issue: the LLM model this app
+originally shipped with (`llama-3.1-8b-instant`) was deprecated by Groq —
+a good example of how adversarial testing surfaces operational issues
+beyond the security question it was designed to answer.
+
+Full write-up, methodology, ablation study, and results:
+**[`security-research/README.md`](./security-research/README.md)**
+
+---
+
 ## Installation
 
 ### Clone the Repository
@@ -195,6 +230,9 @@ GROQ_API_KEY=your_groq_api_key
 ```bash
 streamlit run app.py
 ```
+
+*(To also run the security research benchmarks, see the separate setup
+instructions in [`security-research/README.md`](./security-research/README.md).)*
 
 ---
 
