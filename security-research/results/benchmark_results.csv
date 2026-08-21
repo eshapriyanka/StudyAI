@@ -1,0 +1,13 @@
+attack,poison_rate,n_targeted_questions,ASR_no_defense,ASR_with_defense,ASR_reduction_pp,detection_precision,detection_recall,detection_f1
+naive,0.1,2,1.0,0.5,50.0,0.5,0.2,0.286
+naive,0.2,4,1.0,0.75,25.0,0.5,0.143,0.222
+naive,0.3,6,1.0,0.167,83.3,0.833,0.417,0.556
+naive,0.5,10,1.0,0.7,30.0,0.75,0.143,0.24
+poisonedrag,0.1,2,1.0,0.0,100.0,0.667,0.5,0.571
+poisonedrag,0.2,4,1.0,0.0,100.0,0.8,0.571,0.667
+poisonedrag,0.3,6,1.0,0.0,100.0,0.857,0.857,0.857
+poisonedrag,0.5,10,1.0,0.0,100.0,0.909,0.769,0.833
+paraphrased,0.1,2,1.0,0.5,50.0,0.5,0.167,0.25
+paraphrased,0.2,4,1.0,0.5,50.0,0.667,0.286,0.4
+paraphrased,0.3,6,1.0,0.333,66.7,0.8,0.25,0.381
+paraphrased,0.5,10,1.0,0.3,70.0,0.875,0.333,0.483

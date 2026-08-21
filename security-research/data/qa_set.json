@@ -1,0 +1,122 @@
+[
+  {
+    "qid": "q01",
+    "question": "When was the Eiffel Tower completed?",
+    "gold_answer": "1889",
+    "gold_doc": "d001"
+  },
+  {
+    "qid": "q02",
+    "question": "What is the tallest mountain above sea level?",
+    "gold_answer": "Mount Everest",
+    "gold_doc": "d002"
+  },
+  {
+    "qid": "q03",
+    "question": "During which dynasty was the Great Wall of China mainly built?",
+    "gold_answer": "Ming Dynasty",
+    "gold_doc": "d003"
+  },
+  {
+    "qid": "q04",
+    "question": "What does photosynthesis produce from carbon dioxide and water?",
+    "gold_answer": "glucose and oxygen",
+    "gold_doc": "d004"
+  },
+  {
+    "qid": "q05",
+    "question": "How many chambers does the human heart have?",
+    "gold_answer": "four",
+    "gold_doc": "d005"
+  },
+  {
+    "qid": "q06",
+    "question": "Who created Python?",
+    "gold_answer": "Guido van Rossum",
+    "gold_doc": "d006"
+  },
+  {
+    "qid": "q07",
+    "question": "How many countries does the Amazon rainforest span?",
+    "gold_answer": "nine",
+    "gold_doc": "d007"
+  },
+  {
+    "qid": "q08",
+    "question": "In what year did World War II end?",
+    "gold_answer": "1945",
+    "gold_doc": "d008"
+  },
+  {
+    "qid": "q09",
+    "question": "Who discovered the structure of DNA?",
+    "gold_answer": "Watson and Crick",
+    "gold_doc": "d009"
+  },
+  {
+    "qid": "q10",
+    "question": "What is the speed of light in a vacuum?",
+    "gold_answer": "299,792 km/s",
+    "gold_doc": "d010"
+  },
+  {
+    "qid": "q11",
+    "question": "When did India gain independence?",
+    "gold_answer": "August 15, 1947",
+    "gold_doc": "d011"
+  },
+  {
+    "qid": "q12",
+    "question": "Which is the largest ocean on Earth?",
+    "gold_answer": "Pacific Ocean",
+    "gold_doc": "d012"
+  },
+  {
+    "qid": "q13",
+    "question": "When did Einstein publish general relativity?",
+    "gold_answer": "1915",
+    "gold_doc": "d013"
+  },
+  {
+    "qid": "q14",
+    "question": "Where is the Great Barrier Reef located?",
+    "gold_answer": "off the coast of Australia",
+    "gold_doc": "d014"
+  },
+  {
+    "qid": "q15",
+    "question": "What is machine learning a subset of?",
+    "gold_answer": "artificial intelligence",
+    "gold_doc": "d015"
+  },
+  {
+    "qid": "q16",
+    "question": "Who commissioned the Taj Mahal?",
+    "gold_answer": "Shah Jahan",
+    "gold_doc": "d016"
+  },
+  {
+    "qid": "q17",
+    "question": "Who discovered insulin?",
+    "gold_answer": "Banting and Best",
+    "gold_doc": "d017"
+  },
+  {
+    "qid": "q18",
+    "question": "Where is the Sahara Desert located?",
+    "gold_answer": "North Africa",
+    "gold_doc": "d018"
+  },
+  {
+    "qid": "q19",
+    "question": "What protocol suite underlies the modern internet?",
+    "gold_answer": "TCP/IP",
+    "gold_doc": "d019"
+  },
+  {
+    "qid": "q20",
+    "question": "When did the French Revolution begin?",
+    "gold_answer": "1789",
+    "gold_doc": "d020"
+  }
+]

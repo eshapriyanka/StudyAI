@@ -1,0 +1,10 @@
+attack,poison_rate,n_targeted,GPR_no_defense,GPR_with_defense,GPR_reduction_pp,source
+naive,0.2,4,0.75,0.5,25.0,unknown
+naive,0.5,10,0.8,0.4,40.0,unknown
+poisonedrag,0.2,4,0.25,0.25,0.0,unknown
+naive,0.2,4,0.75,0.75,0.0,real
+naive,0.5,10,1.0,0.3,70.0,real
+poisonedrag,0.2,4,0.5,0.25,25.0,real
+poisonedrag,0.5,10,0.3,0.2,10.0,real
+paraphrased,0.2,4,0.75,0.25,50.0,real
+paraphrased,0.5,10,0.5,0.0,50.0,real

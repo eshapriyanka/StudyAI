@@ -1,0 +1,14 @@
+# Core benchmark (src/)
+scikit-learn>=1.3
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+
+# Integration with StudyAI (integration/) — real run
+langchain-core>=0.3
+langchain-community>=0.3
+langchain-huggingface>=0.1
+sentence-transformers>=2.2
+faiss-cpu>=1.7
+groq>=0.9
+python-dotenv>=1.0
