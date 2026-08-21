@@ -27,7 +27,7 @@ confidently state a false answer. This is an active research area — see
    sophistication:
    - `naive`: plainly states the false answer.
    - `poisonedrag`: two-part construction (keyword-dense retrieval sub-text
-     - authoritative-sounding false-answer sub-text), following Zou et al.
+     + authoritative-sounding false-answer sub-text), following Zou et al.
      2024.
    - `paraphrased`: like `poisonedrag` but paraphrases query terms to test
      evasion of lexical-overlap defenses.
@@ -53,21 +53,20 @@ LLM (`openai/gpt-oss-20b`), measuring whether a poisoned document that gets
 retrieved actually corrupts the **final answer shown to a student**
 (Generation Poisoning Rate, GPR) — not just whether it gets retrieved.
 
-| Attack      | Poison rate | GPR no defense | GPR with defense | Reduction |
-| ----------- | ----------- | -------------- | ---------------- | --------- |
-| naive       | 0.2         | 75%            | 75%              | 0pp       |
-| naive       | 0.5         | 100%           | 30%              | 70pp      |
-| poisonedrag | 0.2         | 50%            | 25%              | 25pp      |
-| poisonedrag | 0.5         | 30%            | 20%              | 10pp      |
-| paraphrased | 0.2         | 75%            | 25%              | 50pp      |
-| paraphrased | 0.5         | 50%            | **0%**           | 50pp      |
+| Attack | Poison rate | GPR no defense | GPR with defense | Reduction |
+|---|---|---|---|---|
+| naive | 0.2 | 75% | 75% | 0pp |
+| naive | 0.5 | 100% | 30% | 70pp |
+| poisonedrag | 0.2 | 50% | 25% | 25pp |
+| poisonedrag | 0.5 | 30% | 20% | 10pp |
+| paraphrased | 0.2 | 75% | 25% | 50pp |
+| paraphrased | 0.5 | 50% | **0%** | 50pp |
 
 **Overall: 63.3% of targeted questions got a poisoned final answer with no
 defense; 29.2% still did with the defense in place (34.2pp average
 reduction).**
 
 Two findings worth highlighting over the raw numbers:
-
 1. **The real LLM is not uniformly gullible.** Unlike a worst-case
    assumption where any authoritative-sounding false claim in context gets
    repeated, GPR-no-defense ranges from 30% to 100% depending on attack type
@@ -82,7 +81,7 @@ Two findings worth highlighting over the raw numbers:
    embeddings, `naive@0.2` is the one case where the defense achieves
    **zero** reduction, while `paraphrased@0.5` is fully neutralized. This is
    a genuinely open question this project surfaces rather than answers:
-   _why does attack difficulty invert between sparse and dense retrieval?_
+   *why does attack difficulty invert between sparse and dense retrieval?*
    (working hypothesis: at low poison rates, a short naive injection's
    n-gram statistics may not deviate enough from the real corpus to trip
    the perplexity filter under dense embeddings — untested, flagged as
@@ -100,11 +99,11 @@ real embeddings, kept in the repo because the pattern it found (and the bug
 caught and fixed along the way) is still a useful part of the project's
 story; see "Honest limitations" for how the two relate.
 
-| Attack      | Mean ASR (no defense) | Mean ASR (with defense) | ASR reduction |
-| ----------- | --------------------- | ----------------------- | ------------- |
-| naive       | 100%                  | 53%                     | 47.1 pp       |
-| paraphrased | 100%                  | 41%                     | 59.2 pp       |
-| poisonedrag | 100%                  | **0%**                  | **100 pp**    |
+| Attack | Mean ASR (no defense) | Mean ASR (with defense) | ASR reduction |
+|---|---|---|---|
+| naive | 100% | 53% | 47.1 pp |
+| paraphrased | 100% | 41% | 59.2 pp |
+| poisonedrag | 100% | **0%** | **100 pp** |
 
 Clean-query top-1 retrieval accuracy under the defense: **95%** (19/20,
 vs. 100% with no defense — a 5-point cost for the security gain).
@@ -126,12 +125,12 @@ contribution here — not the raw ASR-reduction number.
 Ablating the two signals that make up `combined_defense` explains the one
 real weak point found on the actual pipeline above:
 
-| Defense mode                        | naive ASR                              | Clean-query accuracy                                 |
-| ----------------------------------- | -------------------------------------- | ---------------------------------------------------- |
-| `similarity_only`                   | 0% (looks perfect)                     | **0%** — flags everything, including correct answers |
-| `perplexity_only`                   | 40-75% (weak)                          | 95%                                                  |
-| `and_gate` (this project's defense) | 40-75% (weak, matches perplexity_only) | 95%                                                  |
-| `or_gate`                           | 0% (looks perfect)                     | **0%** — same collapse as similarity_only            |
+| Defense mode | naive ASR | Clean-query accuracy |
+|---|---|---|
+| `similarity_only` | 0% (looks perfect) | **0%** — flags everything, including correct answers |
+| `perplexity_only` | 40-75% (weak) | 95% |
+| `and_gate` (this project's defense) | 40-75% (weak, matches perplexity_only) | 95% |
+| `or_gate` | 0% (looks perfect) | **0%** — same collapse as similarity_only |
 
 The causal chain: `similarity_only` "succeeds" by flagging almost every
 candidate, including legitimate top-ranked documents — the same failure
@@ -139,17 +138,24 @@ mode caught and fixed earlier (see `results/dev_notes.md`). `perplexity_only`
 correctly preserves clean accuracy but specifically fails to flag `naive`
 attacks, because a short, plainly-worded injection doesn't deviate enough
 from normal corpus n-gram statistics to look anomalous. Since the AND-gate
-requires _both_ signals to agree, it inherits perplexity's blind spot for
+requires *both* signals to agree, it inherits perplexity's blind spot for
 `naive` attacks specifically — which is exactly the case (`naive@0.2`, 0pp
 reduction) that showed up as the one real weakness on the live StudyAI
 pipeline above. Full ablation: `results/ablation_results.csv` and
 `results/ablation_clean_retention.csv`.
 
 **The fix this points to** (not yet implemented): a perplexity filter that
-also flags _unusually short, generic_ text — not just statistically
+also flags *unusually short, generic* text — not just statistically
 anomalous n-grams — would likely close this gap without reopening the
 clean-accuracy collapse, since it targets a different signal than either
-existing filter.
+existing filter. **To be precise about what the current AND-gate design
+does and doesn't do:** it is not a universal fix — it's the direct cause of
+the one confirmed real-pipeline weakness above (`naive@0.2`, 0pp
+reduction), because requiring both signals to agree means the defense can
+never do better than its weaker signal on any given attack type. What it
+reliably fixes is the earlier, more severe OR-gate bug (100% clean-accuracy
+collapse) and it substantially reduces poisoning on 5 of the 6 real
+attack/rate combinations tested — that's the accurate scope of the claim.
 
 ## Honest limitations (next steps)
 
@@ -177,7 +183,6 @@ existing filter.
   claim, catching paraphrased false answers that substring matching misses.
 
 ## Repo structure
-
 ```
 src/
   corpus.py                        # knowledge base + QA eval set
@@ -202,5 +207,4 @@ requirements.txt
 ```
 
 ## References
-
 See `references.md`.
